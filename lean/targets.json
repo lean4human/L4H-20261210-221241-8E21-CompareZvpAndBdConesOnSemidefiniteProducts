@@ -29,11 +29,11 @@
           "Mitsuhiro Nishijima",
           "Kazuhide Nakata"
         ],
-        "locator": "Section 4.2.2, closing paragraph after Theorem 4.17, page 21, and Section 6, page 27, in arXiv version 4",
+        "locator": "Section 4.2, closing paragraph after Theorem 4.17, page 21, and Section 6, page 27, in arXiv version 4",
         "path": "README.md",
         "prior_credit": "Nishijima and Nakata pose the comparison and give the explicit ZVP cone in Proposition 4.14. Zuluaga, Vera, and Peña supply the approximation hierarchy used to define the ZVP cone. Burer and Dong supply the BD cone in Section 4 of their paper.",
-        "revision": "21665d56498d2360316d78c306724231317fc1ae",
-        "sha256": "2d14ee53d8f380051763c0b4b46c7c49fc7a1d2a935d4ec83b8c75b3cfaf3c89"
+        "revision": "9ba433d4c17b2a677a18db6e9ae92608ba2571bf",
+        "sha256": "1e456c47ad5bf5709c18997d98ca97bca228a10a032ea50b3cec3b738cb99147"
       },
       "state": "preparing",
       "target_digest": "f1d6c87d5e1baf9e7161bb261d0f7d0ef7c94a0d055ea9c78556c1979245947d"
