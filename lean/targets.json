@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-221241-8E21-CompareZvpAndBdConesOnSemidefiniteProducts",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For $K=\\mathbb R_+^p\\times\\prod_{h=1}^r\\operatorname{svec}(\\mathbb S_+^{m_h})$, determine when $\\operatorname{DNN}^{\\mathrm{ZVP}}(K)\\subseteq\\operatorname{DNN}^{\\mathrm{BD}}(K)$ and when the reverse inclusion holds.\n\nEstablish the following classification. The two cones coincide if every semidefinite block has size at most one. The ZVP cone is properly contained in the BD cone if $p=0$ and the product, after dropping size-zero factors, consists of a single semidefinite block of size two. In every other case the cones are incomparable.",
+          "title": "Comparing the ZVP and BD cones on semidefinite products",
+          "value": "The comparison identifies which product dimensions permit a uniform inclusion between the two cones and where neither cone contains the other."
+        },
+        "zh": {
+          "statement": "对 $K=\\mathbb R_+^p\\times\\prod_{h=1}^r\\operatorname{svec}(\\mathbb S_+^{m_h})$，确定何时有 $\\operatorname{DNN}^{\\mathrm{ZVP}}(K)\\subseteq\\operatorname{DNN}^{\\mathrm{BD}}(K)$，以及何时有反向包含。\n\n证明以下分类。若每个半正定块的阶数至多为一，则两锥相等。若 $p=0$，且去掉零阶因子后直积只有一个二阶半正定块，则 ZVP 型锥严格包含于 BD 型锥。其余情形下两锥互不包含。",
+          "title": "半正定锥直积上的 ZVP 型与 BD 型锥比较",
+          "value": "该比较确定两个锥在何种直积维数下存在包含关系，以及何时互不包含。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mitsuhiro Nishijima",
+          "Kazuhide Nakata"
+        ],
+        "locator": "Section 4.2.2, closing paragraph after Theorem 4.17, page 21, and Section 6, page 27, in arXiv version 4",
+        "path": "README.md",
+        "prior_credit": "Nishijima and Nakata pose the comparison and give the explicit ZVP cone in Proposition 4.14. Zuluaga, Vera, and Peña supply the approximation hierarchy used to define the ZVP cone. Burer and Dong supply the BD cone in Section 4 of their paper.",
+        "revision": "21665d56498d2360316d78c306724231317fc1ae",
+        "sha256": "2d14ee53d8f380051763c0b4b46c7c49fc7a1d2a935d4ec83b8c75b3cfaf3c89"
+      },
+      "state": "preparing",
+      "target_digest": "f1d6c87d5e1baf9e7161bb261d0f7d0ef7c94a0d055ea9c78556c1979245947d"
+    }
+  }
 }
