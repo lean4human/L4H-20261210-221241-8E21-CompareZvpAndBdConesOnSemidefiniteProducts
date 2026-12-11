@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A block of size zero has no triangular pairs and a block count of zero leaves just the orthant summand. An empty coordinate type represents the zero-dimensional real vector space.",
+      "clause": "dimensions-and-indices",
+      "conclusion": "There are exactly the orthant dimension plus the sum of the triangular block sizes many coordinates, and the diagonal predicate represents the set used in the ZVP inequalities.",
+      "definitions": "The disjoint sum separates orthant coordinates from block-tagged upper-triangular pairs. The diagonal predicate selects all orthant coordinates and precisely the block pairs with equal indices.",
+      "dependencies": "The index type is assembled from finite ordinals, a disjoint sum, dependent block tags, and a subtype of pairs. These types provide the finite coordinate sums used later.",
+      "hypotheses": "Natural dimensions express the nonnegative integer convention. Lean finite indices start at zero, so adding one to each index recovers the manuscript indexing.",
+      "nonvacuity": "The dimensions allow positive orthant and block coordinates as well as zero-dimensional cases. A single order-two block, for instance, gives two diagonal and one off-diagonal coordinates.",
+      "quantifiers": "The outer quantifier ranges over every natural orthant dimension and block count, then every natural size chosen independently for each block.",
+      "scope_and_credit": "Section 4.2 on pages 18 and 19 specifies this product indexing. The manuscript records the no-coordinate convention for zero-size factors and uses a finite family of labelled blocks.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero-size block has only the empty test vector and its quadratic sum is zero. A size-one block has one scalar and its test is equivalent to that scalar being nonnegative.",
+      "clause": "vectorized-product-cone",
+      "conclusion": "The product predicate describes the orthant times the vectorized positive semidefinite cones. This is the same cone used in both inclusion directions.",
+      "definitions": "The inverse vectorization copies diagonal coordinates, divides each off-diagonal coordinate by the square root of two, and mirrors the upper triangle into the lower triangle.",
+      "dependencies": "Example 2.4 gives the inverse of the trace-isometric vectorization. Finite sums express each matrix quadratic form over the selected block.",
+      "hypotheses": "Only the real product coordinates and block dimensions enter the test. The matrix decoded for each block is symmetric by construction, so its quadratic form tests positive semidefiniteness.",
+      "nonvacuity": "The zero coordinate vector is always in the product, and the coordinate rays from the orthant and the vectorized rank-one positive semidefinite rays in the blocks give nonzero members when present.",
+      "quantifiers": "Membership of a coordinate vector requires nonnegativity at every orthant index and a nonnegative quadratic form at every real test vector for every semidefinite block.",
+      "scope_and_credit": "Nishijima and Nakata give the vectorization in Example 2.4 and the family of cones in Section 4.2. Their presentation by principal minors and the quadratic-form test specify the same positive semidefinite factors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A block of order zero or one supplies no strict upper-triangular pair. The distinct diagonal-coordinate constraints still apply across all coordinates selected by the diagonal predicate.",
+      "clause": "zvp-membership",
+      "conclusion": "Proposition 4.14 gives exactly these inequalities in addition to positive semidefiniteness. The off-diagonal pair of entries in the generator from Lemma 4.13 contributes twice the same matrix entry by symmetry.",
+      "definitions": "Positive semidefiniteness uses symmetry and all real quadratic-form tests. An entry at two distinct indices in the diagonal set is nonnegative, and twice the entry between the two block diagonal indices bounds the corresponding off-diagonal coordinate square entry.",
+      "dependencies": "The semialgebraic presentation in Equation 4.7 fixes the ZVP cone in Definition 3.2. Lemma 4.13 identifies the generators and Proposition 4.14 gives the dual linear tests.",
+      "hypotheses": "The first inequality uses only the diagonal set and excludes equal indices. The second uses two distinct matrix indices in the same semidefinite block, ordered to name a single upper-triangular coordinate.",
+      "nonvacuity": "The zero matrix satisfies the ZVP tests. For a block of order at least two the identity has zero cross diagonal entry and unit off-diagonal coordinate square entry, so the block constraint cuts down the ambient positive semidefinite cone.",
+      "quantifiers": "For each real matrix on the whole coordinate space, evaluate the sign condition at every distinct pair of diagonal-type coordinates and the block condition at each strict upper-triangular pair.",
+      "scope_and_credit": "Nishijima and Nakata derive the explicit matrices of Proposition 4.14 from the Zuluaga, Vera and Peña hierarchy. The matrix tests are tied to the paper’s semidefinite presentation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero-dimensional product has no nonzero extreme rays and the only vector is zero. Every matrix sends zero to zero, so generator preservation and whole-product preservation still agree.",
+      "clause": "bd-membership",
+      "conclusion": "Linearity extends preservation of the dual extreme ray generators to preservation of every product vector by conic combination. Conversely every such generator is a product vector by self-duality.",
+      "definitions": "Definition 3.7 uses generators of the extreme rays of the dual. This product is self-dual under the trace-isometric coordinates and is generated by orthant rays and the vectorized rank-one rays of each block.",
+      "dependencies": "Trace-isometric vectorization and the self-duality of the orthant and positive semidefinite cone establish self-duality of the product. The positive semidefinite spectral decomposition supplies conic generation.",
+      "hypotheses": "Positivity of the matrix quadratic form and symmetry apply on the full coordinate space. The preservation implication assumes the input vector belongs to the product.",
+      "nonvacuity": "The identity matrix satisfies the positive semidefinite and product-preservation conditions for every size family, including families with nonzero block dimensions.",
+      "quantifiers": "The matrix must be positive semidefinite and send every real vector satisfying the product predicate to another vector satisfying it.",
+      "scope_and_credit": "Burer and Dong introduced the BD cone in Section 4 of their 2012 paper. Nishijima and Nakata give Definition 3.7 and discuss the rank-one extreme rays of semidefinite factors on page 27.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The all-scalar branch includes a pure orthant, a family of only size-one or size-zero blocks, and the completely empty product. Adding an extra nontrivial factor removes the exceptional order-two case.",
+      "clause": "zvp-in-bd",
+      "conclusion": "The first equivalence expresses inclusion of ZVP in BD exactly for the all-scalar case or the sole order-two factor case. Together with the reverse equivalence it makes this latter inclusion strict.",
+      "definitions": "The all-scalar condition bounds each block order by one. The second branch requires a zero-dimensional orthant, one order-two block, and every other block of order zero.",
+      "dependencies": "The implication uses the ZVP tests from Proposition 4.14 and the equivalent product-preservation interpretation of Definition 3.7, both on the very same indexed product.",
+      "hypotheses": "The dimension alternatives are on the right of an equivalence. They specify exactly when the inclusion holds and do not restrict the outer quantifier over all products.",
+      "nonvacuity": "A size-one block satisfies the all-scalar predicate, a sole order-two block realizes the exceptional predicate, and a sole order-three block lies outside both branches.",
+      "quantifiers": "For every dimension family the left side quantifies over every real matrix on its coordinate space and requires BD membership whenever ZVP membership holds.",
+      "scope_and_credit": "The closing paragraph after Theorem 4.17 asks for the theoretical comparison. The manuscript proposes this dimension criterion as one direction of its answer for formal verification.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With all blocks absent or empty, the all-scalar condition is automatic. In the sole order-two case it fails and thereby gives the properness of the stated forward inclusion.",
+      "clause": "bd-in-zvp",
+      "conclusion": "The reverse inclusion holds exactly when every block has order at most one. The first equivalence then yields equality in that case, and the pair yields incomparability outside both forward branches.",
+      "definitions": "The reverse comparison uses the same membership predicates on the same coordinate space, with BD as the premise and ZVP as the conclusion of the universal implication.",
+      "dependencies": "The diagonal-block tests distinguish an order-two or larger factor from orthant coordinates, and the identity matrix is a common test of the BD preservation rule.",
+      "hypotheses": "The block orders may all be at most one, or some block may be of order at least two. The reverse equivalence requires no restriction on the dimension of the orthant.",
+      "nonvacuity": "For any block of order at least two, the identity preserves the product but violates the block inequality, so a genuinely populated BD cone can fail the reverse inclusion.",
+      "quantifiers": "For every dimension family the second equivalence requires that every matrix in BD belongs to ZVP precisely when the all-scalar condition holds.",
+      "scope_and_credit": "This is the reverse direction of the independently posed ZVP versus BD comparison on page 21, with the criterion proposed by the entry. The neighboring NN versus BD question and Conjecture 5.1 concern the NN cone.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e123a8373a83b71667a1da0e332d0e2ba7f05d689a3a8429b46b1711c9ed6557",
+  "repository": "lean4human/L4H-20261210-221241-8E21-CompareZvpAndBdConesOnSemidefiniteProducts",
+  "reviewer_operation": "site-review-anvCFelsjAGZpzYpVuqmkOCBHtB3GiGpAa2RMfYJkCs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The independently posed ZVP versus BD comparison on page 21 is represented in both directions on the Section 4.2 product. The clauses cover the dimensions and indexing, the isometric vectorization and positive semidefinite product, the presentation-specific ZVP inequalities, and the BD extreme-ray criterion via whole-product preservation. The paired equivalences state exactly the proposed equality, proper inclusion, and incomparability conditions in both manuscript languages. The empty-factor convention is explicit, and the dimension classification is attributed to the entry as a proposed answer to the authors’ question.",
+  "source_digest": "1e456c47ad5bf5709c18997d98ca97bca228a10a032ea50b3cec3b738cb99147",
+  "target_id": "proposition"
+}
